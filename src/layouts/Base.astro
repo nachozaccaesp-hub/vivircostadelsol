@@ -6,13 +6,14 @@ import '@fontsource/asap/latin-600.css';
 import '@fontsource/asap/latin-700.css';
 import '../styles/calle.css';
 import { sitio } from '../sitio.js';
-import { historias } from '../agenda.js';
+import { historias, guias } from '../agenda.js';
 const { titulo, descripcion = sitio.descripcion, datos, imagen } = Astro.props;
 const hayHistorias = (await historias()).length > 0;
+const hayGuias = (await guias()).length > 0;
 const ruta = Astro.url.pathname;
 const completo = titulo ? `${titulo} | ${sitio.nombre}` : `${sitio.nombre}: cultura cerca de casa`;
 const url = new URL(ruta, Astro.site);
-const menu = [['/agenda/', 'Agenda'], ...(hayHistorias ? [['/historias/', 'Historias']] : []), ['/quienes-somos/', 'Nosotros']];
+const menu = [['/agenda/', 'Agenda'], ...(hayGuias ? [['/guias/', 'Guías']] : []), ...(hayHistorias ? [['/historias/', 'Historias']] : []), ['/quienes-somos/', 'Nosotros']];
 ---
 <!doctype html>
 <html lang="es">

@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import { guias } from '../../agenda.js';
+const gs = await guias();
+---
+<Base titulo="Guías" descripcion="Planes que valen todo el año, ciudad por ciudad."><section class="ancho seccion"><h1>Guías</h1>
+{gs.map((g) => <article style="margin-top:36px;max-width:680px"><h2 style="font-size:32px"><a href={`/guias/${g.id}/`}>{g.data.titulo}</a></h2><p style="margin-top:10px;font-size:19px">{g.data.entradilla}</p></article>)}
+{!gs.length && <p class="vacio">La primera guía está en camino.</p>}
+</section></Base>

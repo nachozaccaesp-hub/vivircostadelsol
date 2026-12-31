@@ -3,14 +3,16 @@ import Base from '../../layouts/Base.astro';
 import Placas from '../../components/Placas.astro';
 import Lista from '../../components/Lista.astro';
 import { municipios } from '../../sitio.js';
-import { vigentes } from '../../agenda.js';
+import { vigentes, guias } from '../../agenda.js';
 export const getStaticPaths = () => municipios.map((m) => ({ params: { slug: m.slug }, props: { m } }));
 const { m } = Astro.props;
 const actos = (await vigentes()).filter((a) => a.data.municipio === m.slug);
+const suyas = (await guias()).filter((g) => g.data.municipio === m.slug);
 ---
 <Base titulo={`Qué hacer en ${m.nombre}: agenda cultural`} descripcion={`Teatro, música y exposiciones en ${m.nombre}, comprobados en su fuente.`}>
 <section class="ancho seccion">
   <h1>Cultura en {m.nombre}</h1><Placas actual={m.slug} />
+  {suyas.map((g) => <p style="margin:28px 0;font-size:19px"><a href={`/guias/${g.id}/`}><strong>{g.data.titulo}</strong></a><br>{g.data.entradilla}</p>)}
   {actos.length ? <Lista actos={actos} /> : <p class="vacio">Todavía no tenemos actos comprobados en {m.nombre}. Mira los de al lado en <a href="/agenda/">la agenda completa</a>.</p>}
 </section>
 </Base>

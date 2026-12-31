@@ -14,3 +14,11 @@ Entre 200 y 400 palabras. Modelo: `src/content/actos/el-lago-de-los-cisnes.md`. 
 5. `## Antes de ir`: precio, edad, duración, acceso. Lo que la fuente no diga y el lector vaya a echar de menos, se avisa.
 
 No se inventan opiniones de alguien que no ha estado. Si Nacho ha ido o conoce la sala, su comentario se añade y manda.
+
+## La guía
+Entre 400 y 700 palabras. Modelo: `src/content/guias/que-hacer-en-fuengirola.md`.
+
+1. Cinco planes como máximo, con una razón para cada uno.
+2. Una propuesta de orden: cómo encajan en un día según los horarios.
+3. Horarios solo si los da la fuente oficial. Si no los publica, se dice.
+4. `revisado` lleva la fecha de la última comprobación. Se repasa cada tres meses.
