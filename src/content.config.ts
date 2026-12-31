@@ -49,4 +49,19 @@ const historias = defineCollection({
   }),
 });
 
-export const collections = { actos, historias };
+// Planes que valen todo el año. "revisado" es la última vez que se comprobaron horarios y precios.
+const guias = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/guias' }),
+  schema: z.strictObject({
+    estado: z.enum(['pendiente', 'verificado']),
+    titulo: z.string().max(80),
+    entradilla: z.string().max(240),
+    municipio: z.enum(slugs).optional(), // sin municipio, la guía vale para toda la costa
+    fecha: z.coerce.date(),
+    revisado: z.coerce.date(),
+    fuentes: z.array(z.strictObject({ nombre: z.string(), url: z.url() })).min(1),
+    foto: foto.optional(),
+  }),
+});
+
+export const collections = { actos, historias, guias };

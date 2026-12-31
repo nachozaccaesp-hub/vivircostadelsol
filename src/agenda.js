@@ -37,6 +37,8 @@ export async function elegidos() {
 }
 export const historias = async () =>
   (await getCollection('historias', (h) => h.data.estado === 'verificado')).sort((a, b) => b.data.fecha - a.data.fecha);
+export const guias = async () =>
+  (await getCollection('guias', (g) => g.data.estado === 'verificado')).sort((a, b) => b.data.fecha - a.data.fecha);
 export async function historiaPortada() {
   const h = await historias();
   return h.find((x) => x.id === portada.historia) ?? h[0];

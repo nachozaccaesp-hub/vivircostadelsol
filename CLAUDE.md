@@ -14,6 +14,7 @@ Medio cultural de Estepona, Marbella, Mijas, Fuengirola, Benalmádena y Torremol
 ## Dónde va cada cosa
 - Un acto: `src/content/actos/nombre-corto.md`
 - Una historia: `src/content/historias/nombre-corto.md`
+- Una guía, para planes que valen todo el año: `src/content/guias/nombre-corto.md`
 - Los cinco elegidos y la historia de portada: `src/portada.json` (los elige Nacho)
 - Colores, dominio y ajustes: `src/sitio.js`
 

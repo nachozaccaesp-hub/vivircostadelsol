@@ -1,0 +1,22 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Ventana from '../../components/Ventana.astro';
+import { sitio, municipio } from '../../sitio.js';
+import { guias, iso, largo } from '../../agenda.js';
+export const getStaticPaths = async () => (await guias()).map((g) => ({ params: { slug: g.id }, props: { g } }));
+const { g } = Astro.props;
+const { Content } = await render(g);
+const d = g.data;
+const m = d.municipio && municipio(d.municipio);
+const org = { '@type': 'Organization', name: sitio.nombre, url: sitio.url };
+---
+<Base titulo={d.titulo} descripcion={d.entradilla} imagen={d.foto?.archivo} datos={{ '@context': 'https://schema.org', '@type': 'Article', headline: d.titulo, description: d.entradilla, datePublished: iso(d.fecha), dateModified: iso(d.revisado), author: org, publisher: org, ...(d.foto && { image: new URL(d.foto.archivo, Astro.site).href }) }}>
+<article class="ancho seccion"><div class="texto">
+  <h1>{d.titulo}</h1><p>{d.entradilla}</p><p class="credito">Redacción. Revisada el {largo(d.revisado)} de {d.revisado.getUTCFullYear()}</p>
+  {d.foto && <><Ventana foto={d.foto} /><p class="credito">Foto: {d.foto.credito}</p></>}
+  <Content />
+  {m && <p><a class="enlace" href={`/municipio/${m.slug}/`}>Qué hay estos días en {m.nombre}</a></p>}
+  <p class="fuentes">Fuentes: {d.fuentes.map((f, i) => <>{i > 0 && '; '}<a href={f.url}>{f.nombre}</a></>)}.</p>
+</div></article>
+</Base>
