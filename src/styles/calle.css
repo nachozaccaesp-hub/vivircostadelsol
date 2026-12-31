@@ -28,10 +28,9 @@ nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:non
 .cielo h1{flex:1.25 1 340px;min-width:0;font-size:clamp(42px,5.7vw,74px);line-height:.98}
 .alta{flex:1 1 320px;font-size:19px}.alta>*+*{margin-top:18px}
 .alta .aviso{border:2px solid #fff;padding:14px 18px;font-size:18px}
-.calle{max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:flex-end;color:var(--tinta);font-size:16px;line-height:1.45}
-.casa{flex:1 1 205px;min-width:0;display:flex;flex-direction:column;background:#fff;border-right:2px solid #D5DEE4}
+.calle{display:flex;flex-direction:column;color:var(--tinta);font-size:16px;line-height:1.45}
+.casa{min-width:0;display:flex;flex-direction:column;background:#fff;border-right:2px solid #D5DEE4}
 .casa:last-child{border-right:0}
-.casa:nth-child(3){flex:1.35 1 260px}
 .casa::before{content:"";height:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='26'%3E%3Cpath d='M0 0h24v14a12 12 0 0 1-24 0z' fill='%23B4553A'/%3E%3Cpath d='M0 0h24v5H0z' fill='%238E3E29'/%3E%3Cpath d='M0 0v14M24 0v14' stroke='%238E3E29' stroke-width='2'/%3E%3C/svg%3E") repeat-x}
 .muro{flex:1;padding:26px 22px 14px}
 .casa:nth-child(4) .muro{padding-top:54px}
@@ -81,3 +80,23 @@ footer strong{font:700 22px var(--rotulo)}footer nav{font-weight:400}footer nav 
 footer .greca{height:24px}
 @media (max-width:640px){nav{gap:0 16px;font-size:15px}.casa{border-right:0}.ficha aside{flex-basis:100%}.dia{flex-basis:92px}}
 [hidden]{display:none!important}
+
+/* Tableta: la calle se recorre de lado. Desde 1000 px, las cinco casas en fila y de borde a borde. */
+@media (min-width:641px){
+  .calle{flex-direction:row;align-items:flex-end;overflow-x:auto;scroll-snap-type:x proximity}
+  .casa{flex:0 0 250px;scroll-snap-align:start}.casa:nth-child(3){flex-basis:300px}
+}
+@media (min-width:1000px){
+  .calle{overflow:visible;max-width:2000px;margin-inline:auto}
+  .casa{flex:1 1 0}.casa:nth-child(3){flex:1.35 1 0}
+}
+@media (min-width:1300px){
+  .cielo>.ancho,.cabecera{max-width:min(2000px,100%);padding-inline:clamp(24px,3vw,56px)}
+  .cielo h1{max-width:900px;font-size:clamp(74px,5.4vw,100px)}
+  .cielo>.ancho{justify-content:space-between}.alta{flex:0 1 480px}
+  .muro{padding-inline:clamp(22px,2vw,40px)}.zocalo{padding-inline:clamp(22px,2vw,40px)}
+  .casa{font-size:17px}.casa h3{font-size:clamp(27px,1.7vw,34px)}
+  .casa .ventana{height:clamp(160px,12vw,220px)}.casa:nth-child(3) .ventana{height:clamp(230px,17vw,320px)}
+}
+@media (min-width:641px){.placas{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1000px){.placas{grid-template-columns:repeat(6,1fr)}.placas a{font-size:20px}}
