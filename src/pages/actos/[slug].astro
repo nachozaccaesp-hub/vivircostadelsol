@@ -1,0 +1,45 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Portal from '../../components/Portal.astro';
+import Ventana from '../../components/Ventana.astro';
+import { municipio } from '../../sitio.js';
+import { cuando, iso, largo, hoy } from '../../agenda.js';
+// La ficha sigue viva cuando el acto termina, para no romper enlaces.
+export async function getStaticPaths() {
+  return (await getCollection('actos', (e) => e.data.estado === 'verificado')).map((acto) => ({ params: { slug: acto.id }, props: { acto } }));
+}
+const { acto } = Astro.props;
+const a = acto.data, m = municipio(a.municipio);
+const { Content } = await render(acto);
+const paso = iso(a.fin) < hoy();
+const tipos = { exposicion: 'ExhibitionEvent', musica: 'MusicEvent', teatro: 'TheaterEvent', danza: 'DanceEvent' };
+const datos = {
+  '@context': 'https://schema.org', '@type': tipos[a.tipo] ?? 'Event', name: a.titulo, description: a.resumen,
+  startDate: a.hora ? `${iso(a.inicio)}T${a.hora}` : iso(a.inicio), endDate: iso(a.fin),
+  eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: { '@type': 'Place', name: a.lugar, address: { '@type': 'PostalAddress', ...(a.direccion && { streetAddress: a.direccion }), addressLocality: m.nombre, addressRegion: 'Málaga', addressCountry: 'ES' } },
+  ...(a.gratis && { isAccessibleForFree: true }), ...(a.foto && { image: new URL(a.foto.archivo, Astro.site).href }),
+};
+---
+<Base titulo={`${a.titulo}, en ${m.nombre}`} descripcion={a.resumen} datos={datos} imagen={a.foto?.archivo}>
+<article class="ancho ficha" style={`--c:${m.color};--t:${m.tinta}`}>
+  <div>
+    {a.foto && <><Ventana foto={a.foto} /><p class="credito">Foto: {a.foto.credito}</p></>}
+    <Portal acto={a} />
+    <h1>{a.titulo}</h1>
+    {paso && <p class="pendiente">Este acto ya terminó. <a href={`/municipio/${m.slug}/`}>Mira qué hay ahora en {m.nombre}</a>.</p>}
+    <p class="resumen">{a.resumen}</p>
+    <div class="texto" style="margin-top:20px"><Content /></div>
+  </div>
+  <aside>
+    <dl>
+      <dt>Cuándo</dt><dd>{cuando(a)}{a.hora && `, a las ${a.hora}`}{a.horario && <><br>{a.horario}</>}</dd>
+      <dt>Dónde</dt><dd>{a.lugar}{a.direccion && `, ${a.direccion}`}<br><a href={`/municipio/${m.slug}/`}>{m.nombre}</a></dd>
+      {(a.gratis || a.precio) && <><dt>Precio</dt><dd>{a.gratis ? 'Gratis' : a.precio}</dd></>}
+    </dl>
+    {a.entradas && !paso && <p><a class="boton oscuro" href={a.entradas}>Comprar entradas</a></p>}
+    <p style="margin-top:18px;font-size:16px">Fuente: <a href={a.fuente}>{a.fuenteNombre}</a>. Comprobado el {largo(a.verificado)}.</p>
+  </aside>
+</article>
+</Base>

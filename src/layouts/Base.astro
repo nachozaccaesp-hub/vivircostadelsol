@@ -1,0 +1,51 @@
+---
+import '@fontsource/sansita/latin-700.css';
+import '@fontsource/sansita/latin-800.css';
+import '@fontsource/asap/latin-400.css';
+import '@fontsource/asap/latin-600.css';
+import '@fontsource/asap/latin-700.css';
+import '../styles/calle.css';
+import { sitio } from '../sitio.js';
+import { historias } from '../agenda.js';
+const { titulo, descripcion = sitio.descripcion, datos, imagen } = Astro.props;
+const hayHistorias = (await historias()).length > 0;
+const ruta = Astro.url.pathname;
+const completo = titulo ? `${titulo} | ${sitio.nombre}` : `${sitio.nombre}: cultura cerca de casa`;
+const url = new URL(ruta, Astro.site);
+const menu = [['/agenda/', 'Agenda'], ...(hayHistorias ? [['/historias/', 'Historias']] : []), ['/quienes-somos/', 'Nosotros']];
+---
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{completo}</title>
+<meta name="description" content={descripcion}>
+<link rel="canonical" href={url}>
+<link rel="icon" href="/icono.svg" type="image/svg+xml">
+<meta name="theme-color" content="#2B66B5">
+<meta name="robots" content={sitio.indexar ? 'index,follow,max-image-preview:large' : 'noindex'}>
+<meta property="og:title" content={completo}><meta property="og:description" content={descripcion}>
+<meta property="og:url" content={url}><meta property="og:locale" content="es_ES"><meta property="og:site_name" content={sitio.nombre}>
+{imagen && <meta property="og:image" content={new URL(imagen, Astro.site)}>}
+{datos && <script is:inline type="application/ld+json" set:html={JSON.stringify(datos).replace(/</g, '\\u003c')} />}
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header class="ancho cabecera">
+  <a class="marca" href="/" aria-label="Vivir Costa del Sol, portada"><span class="greca" aria-hidden="true">{[...'VIVIR'].map((l) => <i>{l}</i>)}</span><span aria-hidden="true">Costa<br>del Sol</span></a>
+  <nav aria-label="Principal">{menu.map(([h, t]) => <a href={h} aria-current={ruta.startsWith(h) ? 'page' : undefined}>{t}</a>)}<a href="/#newsletter">Newsletter</a></nav>
+</header>
+<main id="contenido"><slot /></main>
+<footer>
+  <div class="ancho"><strong>{sitio.nombre}</strong>
+  <nav aria-label="Información"><a href="/como-usamos-la-ia/">Cómo usamos la IA</a><a href="/privacidad/">Privacidad</a><a href="/aviso-legal/">Aviso legal</a></nav></div>
+  <div class="greca" aria-hidden="true"></div>
+</footer>
+<script is:inline>
+// Entre una actualización y otra, esconde lo que ya terminó.
+const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date());
+document.querySelectorAll('[data-fin]').forEach((e) => { if (e.dataset.fin < hoy) e.hidden = true; });
+</script>
+</body>
+</html>

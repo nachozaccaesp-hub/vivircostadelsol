@@ -1,0 +1,5 @@
+---
+import { placa } from '../agenda.js';
+const p = placa(Astro.props.acto);
+---
+<div class="portal greca"><span>{p.antes && <small>{p.antes}</small>}<b>{p.numero}</b>{p.mes}</span></div>

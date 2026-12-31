@@ -1,0 +1,19 @@
+---
+import Ventana from './Ventana.astro';
+import Portal from './Portal.astro';
+import { municipio } from '../sitio.js';
+import { iso } from '../agenda.js';
+const { id, data: a } = Astro.props.acto;
+const m = municipio(a.municipio);
+---
+<article class="casa" data-fin={iso(a.fin)} style={`--c:${m.color};--t:${m.tinta}`}>
+  <div class="muro">
+    <Ventana foto={a.foto} />
+    <Portal acto={a} />
+    <h3>{a.titulo}</h3>
+    <p>{a.resumen}</p>
+    <p class="lugar">{a.lugar}{a.hora && `, ${a.hora}`}</p>
+    <a class="enlace" href={`/actos/${id}/`}>Ver el plan<span class="saltar"> {a.titulo}</span></a>
+  </div>
+  <a class="zocalo" href={`/municipio/${m.slug}/`}>{m.nombre}</a>
+</article>

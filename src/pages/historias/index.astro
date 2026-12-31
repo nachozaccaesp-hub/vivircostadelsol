@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import { historias } from '../../agenda.js';
+const hs = await historias();
+---
+<Base titulo="Historias"><section class="ancho seccion"><h1>Historias</h1>
+{hs.map((h) => <article style="margin-top:36px;max-width:680px"><h2 style="font-size:32px"><a href={`/historias/${h.id}/`}>{h.data.titulo}</a></h2><p style="margin-top:10px;font-size:19px">{h.data.entradilla}</p></article>)}
+{!hs.length && <p class="vacio">La primera historia está en camino.</p>}
+</section></Base>

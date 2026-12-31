@@ -1,0 +1,6 @@
+---
+const { foto } = Astro.props;
+---
+<div class:list={['ventana', { cerrada: !foto }]} aria-hidden={foto ? undefined : 'true'}>
+  {foto ? <img src={foto.archivo} alt={foto.alt} loading="lazy"> : <div class="persiana"></div>}
+</div>

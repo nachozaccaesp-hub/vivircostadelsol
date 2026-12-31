@@ -1,0 +1,10 @@
+---
+import { municipio } from '../sitio.js';
+import { iso, placa } from '../agenda.js';
+const { actos } = Astro.props;
+---
+<ul class="lista">{actos.map(({ id, data: a }) => { const m = municipio(a.municipio), p = placa(a); return (
+  <li data-fin={iso(a.fin)}><a href={`/actos/${id}/`}>
+    <span class="dia" style={`--c:${m.color}`}>{p.antes && <span>hasta</span>}<b>{p.numero}</b>{p.mes}</span>
+    <span class="linea"><strong>{a.titulo}</strong><span>{a.lugar}, {m.nombre}{a.gratis && '. Gratis'}</span></span>
+  </a></li>); })}</ul>

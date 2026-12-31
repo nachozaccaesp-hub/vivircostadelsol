@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import Casa from '../components/Casa.astro';
+import Placas from '../components/Placas.astro';
+import Lista from '../components/Lista.astro';
+import Ventana from '../components/Ventana.astro';
+import { sitio, municipio } from '../sitio.js';
+import { elegidos, vigentes, historiaPortada } from '../agenda.js';
+const cinco = await elegidos();
+const agenda = (await vigentes()).slice(0, 8);
+const h = await historiaPortada();
+---
+<Base datos={{ '@context': 'https://schema.org', '@type': 'WebSite', name: sitio.nombre, url: sitio.url, inLanguage: 'es' }}>
+<section class="cielo">
+  <div class="ancho" id="newsletter">
+    <h1>Cada jueves, cinco puertas abiertas cerca de casa</h1>
+    <div class="alta">
+      <p>{sitio.descripcion}</p>
+      {sitio.altaNewsletter
+        ? <><a class="boton" href={sitio.altaNewsletter}>Quiero recibirla</a><p>Gratis, por correo. Te das de baja cuando quieras.</p></>
+        : <p class="aviso">Preparamos la newsletter de los jueves. Pronto podrás apuntarte aquí.</p>}
+    </div>
+  </div>
+  <div class="calle">{cinco.map((acto) => <Casa acto={acto} />)}</div>
+  <div class="suelo" aria-hidden="true"></div>
+</section>
+<section class="ancho seccion">
+  <h2>¿Por qué calle vas?</h2>
+  <Placas />
+  <Lista actos={agenda} />
+  <p><a class="enlace" href="/agenda/">Ver toda la agenda</a></p>
+</section>
+{h && <section class="ancho historia" style={`--c:${municipio(h.data.municipio).color}`}>
+  <Ventana foto={h.data.foto} />
+  <div><h2>{h.data.titulo}</h2><p>{h.data.entradilla}</p><a class="enlace" href={`/historias/${h.id}/`}>Leer la historia</a></div>
+</section>}
+<section class="vecinos"><div class="ancho">
+  <h2>Vivimos aquí y elegimos como vecinos</h2>
+  <div><p>Comprobamos cada plan en la web de quien lo organiza. Usamos inteligencia artificial para revisar agendas y preparar borradores; una persona elige, corrige y responde por lo que lees.</p><a class="enlace" href="/como-usamos-la-ia/">Cómo usamos la IA</a></div>
+</div></section>
+</Base>

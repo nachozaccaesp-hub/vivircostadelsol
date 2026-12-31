@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Placas from '../components/Placas.astro';
+import Lista from '../components/Lista.astro';
+import { vigentes } from '../agenda.js';
+const v = await vigentes();
+const fecha = v.filter((a) => a.data.tipo !== 'exposicion'), expo = v.filter((a) => a.data.tipo === 'exposicion');
+---
+<Base titulo="Agenda cultural de la Costa del Sol" descripcion="Teatro, música, danza y exposiciones de Estepona a Torremolinos, comprobados en su fuente.">
+<section class="ancho seccion">
+  <h1>Agenda</h1><Placas />
+  {fecha.length > 0 && <><h2 style="margin:40px 0 18px">Con día y hora</h2><Lista actos={fecha} /></>}
+  {expo.length > 0 && <><h2 style="margin:56px 0 18px">Exposiciones abiertas</h2><Lista actos={expo} /></>}
+</section>
+</Base>

@@ -1,0 +1,5 @@
+---
+import { municipios } from '../sitio.js';
+const { actual } = Astro.props;
+---
+<ul class="placas">{municipios.map((m) => <li><a href={`/municipio/${m.slug}/`} aria-current={actual === m.slug ? 'page' : undefined} style={`--c:${m.color};--t:${m.tinta}`}>{m.nombre}</a></li>)}</ul>
